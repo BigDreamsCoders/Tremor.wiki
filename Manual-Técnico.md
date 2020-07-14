@@ -2,7 +2,7 @@ Estamos utilizando como base un algoritmo de Aprendizaje Supervisado llamado _**
 
 ## Índice
 
-1. Bases teóricas 
+[1. Bases teóricas ](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#1-bases-te%C3%B3ricas)
 
 ***
 
