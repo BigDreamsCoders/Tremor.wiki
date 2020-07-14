@@ -6,19 +6,29 @@ Estamos utilizando como base un algoritmo de Aprendizaje Supervisado llamado _**
 
 ***
 
-### 1. Bases teóricas
-
-***
+## 1. Bases teóricas
 
 ### 1.1 Métodos Combinados de Aprendizaje
 Los métodos combinados de aprendizaje, del inglés "[Ensemble Learning](https://en.wikipedia.org/wiki/Ensemble_learning)", son una técnica que combina las predicciones de múltiples algoritmos de Machine Learning para crear predicciones más precisas que cualquier modelo individual. Un modelo compuesto por varios modelos es llamado un modelo combinado.  Existen varios tipos de modelos combinados, pero nos vamos a remitir a los dos más relevantes para nosotros: Boosting y Bootstrap Aggregation, también conocido como Bagging.
 
-### 1.2 Boosting
+### 1.1.1 Boosting
 
 Se refiere a un grupo de algoritmos que utilizan promedios ponderados para hacer que modelos débiles (weak learners) se conviertan en modelos fuertes (stronger learners). Boosting es sobre trabajo en equipo. Cada modelo que se ejecuta, dicta las características en las que el siguiente modelo tiene que enfocarse. 
 
-### 1.3 Bootstrap Aggregation
+### 1.1.2 Bootstrap Aggregation
 
-También conocido como Bagging, se refiere al muestreo aleatorio con reemplazo. Bootstrap nos permite entender mejor el sesgo y la varianza con el conjunto de datos; Bootstrap involucra muestreo aleatorio de pequeños subconjuntos de datos del conjunto de datos principal. 
+También conocido como _Bagging_, se refiere al muestreo aleatorio con reemplazo. Bootstrap nos permite entender mejor el sesgo y la varianza con el conjunto de datos; Bootstrap involucra muestreo aleatorio de pequeños subconjuntos de datos del conjunto de datos principal. 
 
 Es un procedimiento general que se puede utilizar para reducir la varianza de aquellos algoritmos con gran varianza, típicamente árboles de decisión. El Bagging hace que cada modelo se ejecute de forma independiente y luego agrega los resultados al final sin preferencia a ningún modelo. 
+
+### 1.2 Random Forest
+
+![Random Forest Structure](https://github.com/BigDreamsCoders/Tremor/blob/master/static/img/0_f_qQPFpdofWGLQqc.png)
+
+Random Forest es un algoritmo de Aprendizaje Supervisado, en inglés _Supervised Learning Algorithm_, el cual utiliza un método combinado de aprendizaje para clasificación o regresión; En nuestro caso por la naturaleza de nuestra tarea, lo estamos utilizando para regresión. 
+
+Random Forest utiliza la técnica de Bagging, en vez de Boosting. Los árboles en Random Forest corren en paralelo, no hay ninguna interacción entre estos árboles cuando se están formando. Funciona mediante la construcción de una multitud de árboles de decisión en el momento del entrenamiento y la salida el nodo de predicción es el modo de las clases al utilizar clasificación o nuestro caso es una predicción media (regresión) de los árboles individuales. Es un meta estimulador, es decir, combina el resultado de múltiples predicciones al agregar muchos árboles de decisión, con algunas modificaciones útiles:
+
+1. El número de características que se pueden dividir en cada nodo está limitado a un porcentaje del total (que se conoce como hiper parámetro). Esto garantiza que el modelo de conjunto no dependa demasiado de ninguna característica individual y haga un uso justo de todas las características potencialmente predictivas.
+
+2. Cada árbol extrae una muestra aleatoria del conjunto de datos original al generar sus divisiones, agregando un elemento adicional de aleatoriedad que evita el sobreajuste, también conocido en inglés como _overfitting_.
