@@ -33,3 +33,25 @@ Random Forest utiliza la técnica de Bagging, en vez de Boosting. Los árboles e
 1. El número de características que se pueden dividir en cada nodo está limitado a un porcentaje del total (que se conoce como hiper parámetro). Esto garantiza que el modelo de conjunto no dependa demasiado de ninguna característica individual y haga un uso justo de todas las características potencialmente predictivas.
 
 2. Cada árbol extrae una muestra aleatoria del conjunto de datos original al generar sus divisiones, agregando un elemento adicional de aleatoriedad que evita el sobreajuste, también conocido en inglés como _overfitting_.
+
+### 1.2.1 Características y ventajas de Random Forest
+
+* Es uno de los algoritmos de aprendizaje más precisos disponibles. Para muchos conjuntos de datos, produce un clasificador altamente preciso.
+
+* Se ejecuta eficientemente en grandes bases de datos.
+
+* Puede manejar miles de variables de entrada sin eliminación de variables.
+
+* Da estimaciones de qué variables son importantes en la clasificación.
+
+* Genera una estimación imparcial interna del error de generalización a medida que avanza la construcción forestal.
+
+* Tiene un método efectivo para estimar datos faltantes y mantiene la precisión cuando falta una gran parte de los datos.
+
+### 1.2.2 Desventajas de Random Forest
+
+* Random Forest tiende a hacer _overfit_ para algunos conjuntos de datos con tareas ruidosas de clasificación / regresión.
+
+* Para los datos que incluyen variables categóricas con diferente número de niveles, Random Forest está sesgado a favor de aquellos atributos con más niveles. Por lo tanto, los puntajes de importancia variable del bosque aleatorio no son confiables para este tipo de datos.
+
+## 2. Implementación de Random Forest Regression en nuestro proyecto
