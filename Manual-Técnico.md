@@ -64,9 +64,10 @@ El beneficio más grande que nos trajo hacer todo el desarrollo de los modelos d
 ### 2.1.1. Paquetes de Ubuntu necesarios
 
 ```bash
-!apt-get install libgeos
-!apt-get install libgeos-dev
+!apt install libgeos
+!apt install libgeos-dev
 !pip install https://github.com/matplotlib/basemap/archive/master.zip
+!pip install pyproj==1.9.6
 ```
 
 ### 2.1.2. Librerías de Python necesarias
@@ -79,7 +80,39 @@ import numpy as np
 
 %matplotlib inline
 ```
+### 2.1.3. Lectura de datos proporcionados por el MARN
 
+Los registros de movimientos telúricos documentados por el Ministerio de Medio Ambiente y Recursos Naturales datan desde Enero 06 del 2002 hasta Julio 10 del 2020, son un total de 4722 registros que se dividen en ocho columnas: Fecha, Hora local, Latitud N(°), Longitud W(°), Localización, Profundidad (km), Magnitud e Intensidad. Vamos a utilizar la librería [Pandas](https://pandas.pydata.org/) para leer todos los datos y trabajar con ellos, debido que vamos a tener que analizarlos y adecuarlos para desarrollar nuestros dos modelos, esto será reemplazando las columnas Fecha y Hora Local por la de Timestamp, la cual será un integer que sacaremos a partir de la combinación de las dos anteriores, esto con el objetivo de poder utilizarlas de manera cuantitativa. De la siguiente manera:
+
+```python
+import datetime
+import time as tlib
+months = [None, "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov" , "Dic"]
+timestamp = []
+
+def twoDigit(field):
+  return field if(int(field) > 9 and len(field) > 1) else '0'+str(field)
+
+
+for date, time in zip(df["Fecha"], df['Hora local']):
+    # Date format check
+    dateSp = date.split()
+    month = months.index(dateSp[0])
+    monthStrFormat = twoDigit(str(month))
+    day = str(dateSp[1]).replace(',','')
+    year = dateSp[2]
+    formatDate = year+'-'+monthStrFormat+'-'+day
+
+    # Time format check
+    timeSp = time.split(":")
+    hour = twoDigit(timeSp[0])
+    timeFormat = hour +':'+ timeSp[1] +':'+ timeSp[2]
+    ts = datetime.datetime.strptime(formatDate+' '+timeFormat, '%Y-%m-%d %I:%M:%S %p')
+    timestamp.append(tlib.mktime(ts.timetuple()))
+    
+   
+print(timestamp) 
+```
 
 ### 2.2. Desarrollo del back-end de la página web.
 
