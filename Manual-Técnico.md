@@ -82,7 +82,7 @@ import numpy as np
 ```
 ### 2.1.3. Lectura de datos proporcionados por el MARN
 
-Los registros de movimientos telúricos documentados por el Ministerio de Medio Ambiente y Recursos Naturales datan desde Enero 06 del 2002 hasta Julio 10 del 2020, son un total de 4722 registros que se dividen en ocho columnas: Fecha, Hora local, Latitud N(°), Longitud W(°), Localización, Profundidad (km), Magnitud e Intensidad. Vamos a utilizar la librería [Pandas](https://pandas.pydata.org/) para leer todos los datos y trabajar con ellos, debido que vamos a tener que analizarlos y adecuarlos para desarrollar nuestros dos modelos, esto será reemplazando las columnas Fecha y Hora Local por la de Timestamp, la cual será un integer que sacaremos a partir de la combinación de las dos anteriores, esto con el objetivo de poder utilizarlas de manera cuantitativa. De la siguiente manera:
+Los registros de movimientos telúricos documentados por el Ministerio de Medio Ambiente y Recursos Naturales datan desde Enero 06 del 2002 hasta Julio 10 del 2020, son un total de 4722 registros que se dividen en ocho columnas: Fecha, Hora local, Latitud N(°), Longitud W(°), Localización, Profundidad (km), Magnitud e Intensidad. Vamos a utilizar la librería [Pandas](https://pandas.pydata.org/) para leer todos los datos y trabajar con ellos, debido que vamos a tener que analizarlos y adecuarlos para desarrollar nuestros dos modelos, esto será reemplazando las columnas Fecha y Hora Local por la de Timestamp, la cual será un integer que sacaremos a partir de la combinación de las dos anteriores, esto con el objetivo de poder utilizarlas de manera cuantitativa. De la siguiente manera.
 
 ```python
 import datetime
@@ -110,9 +110,48 @@ for date, time in zip(df["Fecha"], df['Hora local']):
     ts = datetime.datetime.strptime(formatDate+' '+timeFormat, '%Y-%m-%d %I:%M:%S %p')
     timestamp.append(tlib.mktime(ts.timetuple()))
     
-   
-print(timestamp) 
+#Agrega las columnas especiales adicionales
+timeStamp = pd.Series(timestamp)
+df['Timestamp'] = timeStamp.values
+df.head()
+
+#Elimina columnas innecesarias para los modelos
+final_data = df.drop(['Fecha', 'Hora local'], axis=1)
+final_data = final_data[final_data.Timestamp != 'ValueError']
+
+
+final_data.head()
 ```
+
+De igual manera, vamos a deshacernos de las columnas Localización e Intensidad, pues no son relevantes para nuestros modelos y posteriormente en la página web vamos a mostrar los epicentros en base a la Latitud y Longitud. 
+
+```python
+final_data = final_data.drop(['Localizacion', 'Intensidad'], axis=1)
+final_data.head()
+```
+
+Tenemos como resultado las columnas: Latitud N(°), Longitud W(°), Profundidad (km), Magnitud y Timestamp. Para probar la integridad de todos los registros, vamos a graficar todos los registros que tenemos con la siguiente porción de código.
+
+```python
+#Prepara los datos para el mapa
+m = Basemap(projection='mill',llcrnrlat=10, llcrnrlon=-97,urcrnrlon=-83, urcrnrlat=17, resolution='l' )
+longitudes = final_data["Longitud W(°)"].tolist()
+latitudes = final_data["Latitud N(°)"].tolist()
+
+x,y = m(longitudes,latitudes)
+
+#Crea un mapa digital del pais y le inserta datos
+fig = plt.figure(figsize=(12,10))
+plt.title("Terremotos en El Salvador")
+m.plot(x, y, "o", markersize = 1, color = 'blue')
+m.drawcoastlines()
+m.fillcontinents(color='white',lake_color='aqua')
+m.drawmapboundary()
+m.drawcountries()
+plt.show()
+```
+
+
 
 ### 2.2. Desarrollo del back-end de la página web.
 
