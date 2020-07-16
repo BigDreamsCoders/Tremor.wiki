@@ -60,6 +60,25 @@ Para el proyecto TremorSV hemos manejado dos flujos de trabajo, uno para prepara
 
 ### 2.1. Desarrollo de los dos modelos de Random Forest Regression.
 
+El beneficio más grande que nos trajo hacer todo el desarrollo de los modelos de Random Forest Regression en un flujo de trabajo es que nos permitió hacer una documentación extensa de cada parte del proceso, para revisarlo y ejecutarlo por su cuenta, solamente tiene que descargar el archivo [.ipynb](https://github.com/BigDreamsCoders/Tremor/tree/master/notebook) y subirlo a Google Colab, así como subir el archivo [.csv](https://github.com/BigDreamsCoders/Tremor/tree/master/static) con los datos proporcionados por el Ministerio de Medio Ambiente y Recursos Naturales ([MARN](https://www.marn.gob.sv/)). A continuación para propósitos educativos vamos a hacer un resumen de las partes más importantes de esta documentación que hicimos en el Jupyter Notebook. Vamos a comenzar preparando nuestro entorno de desarrollo, en este caso vamos a utilizar Ubuntu 18.04.3 LTS.
+### 2.1.1. Paquetes de Ubuntu necesarios
+
+```bash
+!apt-get install libgeos
+!apt-get install libgeos-dev
+!pip install https://github.com/matplotlib/basemap/archive/master.zip
+```
+
+### 2.1.2. Librerías de Python necesarias
+
+```python
+from mpl_toolkits.basemap import Basemap
+import matplotlib.pyplot as plt
+import pandas as pd
+import numpy as np
+
+%matplotlib inline
+```
 
 
 ### 2.2. Desarrollo del back-end de la página web.
