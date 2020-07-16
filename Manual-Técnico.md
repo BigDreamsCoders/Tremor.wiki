@@ -9,20 +9,20 @@ Estamos utilizando como base un algoritmo de Aprendizaje Supervisado llamado _**
 
 ## 1. Bases teóricas
 
-### 1.1 Métodos Combinados de Aprendizaje
+### 1.1. Métodos Combinados de Aprendizaje
 Los métodos combinados de aprendizaje, del inglés "[Ensemble Learning](https://en.wikipedia.org/wiki/Ensemble_learning)", son una técnica que combina las predicciones de múltiples algoritmos de Machine Learning para crear predicciones más precisas que cualquier modelo individual. Un modelo compuesto por varios modelos es llamado un modelo combinado.  Existen varios tipos de modelos combinados, pero nos vamos a remitir a los dos más relevantes para nosotros: Boosting y Bootstrap Aggregation, también conocido como Bagging.
 
-### 1.1.1 Boosting
+### 1.1.1. Boosting
 
 Se refiere a un grupo de algoritmos que utilizan promedios ponderados para hacer que modelos débiles (weak learners) se conviertan en modelos fuertes (stronger learners). Boosting es sobre trabajo en equipo. Cada modelo que se ejecuta, dicta las características en las que el siguiente modelo tiene que enfocarse. 
 
-### 1.1.2 Bootstrap Aggregation
+### 1.1.2. Bootstrap Aggregation
 
 También conocido como _Bagging_, se refiere al muestreo aleatorio con reemplazo. Bootstrap nos permite entender mejor el sesgo y la varianza con el conjunto de datos; Bootstrap involucra muestreo aleatorio de pequeños subconjuntos de datos del conjunto de datos principal. 
 
 Es un procedimiento general que se puede utilizar para reducir la varianza de aquellos algoritmos con gran varianza, típicamente árboles de decisión. El Bagging hace que cada modelo se ejecute de forma independiente y luego agrega los resultados al final sin preferencia a ningún modelo. 
 
-### 1.2 Random Forest
+### 1.2. Random Forest
 
 ![Random Forest Structure](https://github.com/BigDreamsCoders/Tremor/blob/master/static/img/0_f_qQPFpdofWGLQqc.png)
 
@@ -34,7 +34,7 @@ Random Forest utiliza la técnica de Bagging, en vez de Boosting. Los árboles e
 
 2. Cada árbol extrae una muestra aleatoria del conjunto de datos original al generar sus divisiones, agregando un elemento adicional de aleatoriedad que evita el sobreajuste, también conocido en inglés como _overfitting_.
 
-### 1.2.1 Características y ventajas de Random Forest
+### 1.2.1. Características y ventajas de Random Forest
 
 * Es uno de los algoritmos de aprendizaje más precisos disponibles. Para muchos conjuntos de datos, produce un clasificador altamente preciso.
 
@@ -48,10 +48,20 @@ Random Forest utiliza la técnica de Bagging, en vez de Boosting. Los árboles e
 
 * Tiene un método efectivo para estimar datos faltantes y mantiene la precisión cuando falta una gran parte de los datos.
 
-### 1.2.2 Desventajas de Random Forest
+### 1.2.2. Desventajas de Random Forest
 
 * Random Forest tiende a hacer _overfit_ para algunos conjuntos de datos con tareas ruidosas de clasificación / regresión.
 
 * Para los datos que incluyen variables categóricas con diferente número de niveles, Random Forest está sesgado a favor de aquellos atributos con más niveles. Por lo tanto, los puntajes de importancia variable del bosque aleatorio no son confiables para este tipo de datos.
 
-## 2. Implementación de Random Forest Regression en nuestro proyecto
+## 2. Implementación de Random Forest Regression en TremorSV
+
+Para el proyecto TremorSV hemos manejado dos flujos de trabajo, uno para preparar dos versiones del algoritmo de Random Forest Regression, y el segundo para integrarlo con el back-end de la [página web](https://tremorsv.herokuapp.com/), la razón por la división de ambos trabajos, es por que el entrenamiento del modelo requiere de más capacidad de procesamiento y memoria que las que nos provee Heroku, si hubiéramos optado por una solución de Plataforma como servicio ([PaaS](https://azure.microsoft.com/es-es/overview/what-is-paas/)) más potente tendríamos la oportunidad de compaginar todo nuestro trabajo en un solo flujo automatizado. Pero por el momento, lo trabajamos de la siguiente manera: Desarrollamos dos versiones de Random Forest Regression en un Google Colab ([Jupyter Notebook](https://github.com/BigDreamsCoders/Tremor/tree/master/notebook)), ambas las guardamos en [archivos . sav](https://github.com/BigDreamsCoders/Tremor/tree/master/static) y es con estos dos modelos que armamos nuestro back-end de la página web. Vamos a detallar ambos flujos de trabajo.
+
+### 2.1. Desarrollo de los dos modelos de Random Forest Regression.
+
+
+
+### 2.2. Desarrollo del back-end de la página web.
+
+
