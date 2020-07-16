@@ -3,7 +3,21 @@ Estamos utilizando como base un algoritmo de Aprendizaje Supervisado llamado _**
 
 ## Índice
 
-[1. Bases teóricas ](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#1-bases-te%C3%B3ricas)
+1. [Bases teóricas ](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#1-bases-te%C3%B3ricas)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1. [Métodos Combinados de Aprendizaje](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#11-m%C3%A9todos-combinados-de-aprendizaje)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.1. [Boosting](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#111-boosting)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2. [Bootstrap Aggregation](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#112-bootstrap-aggregation)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1. [Random Forest](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#12-random-forest)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.1. [Características y ventajas de Random Forest](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#121-caracter%C3%ADsticas-y-ventajas-de-random-forest)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.2. [Desventajas de Random Forest](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#122-desventajas-de-random-forest)
+
+2. [Implementación de Random Forest Regression en TremorSV](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#2-implementaci%C3%B3n-de-random-forest-regression-en-tremorsv)
 
 ***
 
