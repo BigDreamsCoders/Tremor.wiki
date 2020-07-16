@@ -151,6 +151,10 @@ m.drawcountries()
 plt.show()
 ```
 
+![Mapa de El Salvador con registros del MARN](https://github.com/BigDreamsCoders/Tremor/blob/master/static/PlotResult.png)
+
+### 2.1.4. Modelos de Random Forest Regression
+
 
 
 ### 2.2. Desarrollo del back-end de la página web.
