@@ -29,6 +29,12 @@ Estamos utilizando como base un algoritmo de Aprendizaje Supervisado llamado _**
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.1.4. [Modelos de Random Forest Regression](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#214-modelos-de-random-forest-regression)
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.1.4.A. [Modelo de predicción de latitud y longitud](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#214a-modelo-de-predicci%C3%B3n-de-latitud-y-longitud)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.1.4.B. [Modelo de predicción de magnitud y profundidad](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#214b-modelo-de-predicci%C3%B3n-de-magnitud-y-profundidad)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.2. [Desarrollo del back-end de la página web](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#22-desarrollo-del-back-end-de-la-p%C3%A1gina-web)
+
 ***
 
 ## 1. Bases teóricas
