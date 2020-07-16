@@ -19,7 +19,15 @@ Estamos utilizando como base un algoritmo de Aprendizaje Supervisado llamado _**
 
 2. [Implementación de Random Forest Regression en TremorSV](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#2-implementaci%C3%B3n-de-random-forest-regression-en-tremorsv)
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.1. [Métodos Combinados de Aprendizaje](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#11-m%C3%A9todos-combinados-de-aprendizaje)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.1. [Desarrollo de los dos modelos de Random Forest Regression](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#21-desarrollo-de-los-dos-modelos-de-random-forest-regression)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.1.1. [Paquetes de Ubuntu necesarios](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#211-paquetes-de-ubuntu-necesarios)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.1.2. [Librerías de Python necesarias](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#212-librer%C3%ADas-de-python-necesarias)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.1.3. [Lectura de datos proporcionados por el MARN](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#213-lectura-de-datos-proporcionados-por-el-marn)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.1.4. [Modelos de Random Forest Regression](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#214-modelos-de-random-forest-regression)
 
 ***
 
