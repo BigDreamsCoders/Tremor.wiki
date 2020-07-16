@@ -188,7 +188,31 @@ regr_rf = RandomForestRegressor(n_estimators=70, max_depth=max_depth,random_stat
 
 regr_rf.fit(x_train, y_train)
 y_ranfo = regr_rf.predict(x_test)
+
+#Prueba del nivel de certeza de nuestro modelo
+r2_score(y_test, y_ranfo)
 ```
+
+Como buena medida vamos a realizar una búsqueda exhaustiva sobre valores de parámetros específicos para determinar el mejor estimador.
+
+```python
+from sklearn.model_selection import GridSearchCV
+
+n_estimators = [40, 80, 120, 140, 160]
+max_depth = [5, 8, 15, 25, 30]
+min_samples_split = [2, 5, 10, 15, 100]
+min_samples_leaf = [1, 2, 5, 10] 
+
+hyperF = dict(n_estimators = n_estimators, max_depth = max_depth,  
+              min_samples_split = min_samples_split, 
+             min_samples_leaf = min_samples_leaf)
+
+gridF = GridSearchCV(regr_rf, hyperF, cv = 3, verbose = 1, 
+                      n_jobs = -1)
+bestF = gridF.fit(x_train, y_train)
+```
+
+Ahora que tenemos
 
 ### 2.1.4.B Modelo de predicción de magnitud y profundidad
 
