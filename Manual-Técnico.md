@@ -158,6 +158,40 @@ plt.show()
 
 ### 2.1.4. Modelos de Random Forest Regression
 
+Debido a la naturaleza de los modelos de Regresión, solo pueden ser utilizado para predecir ciertas variables dependientes en base a las independientes, es por lo que cuando decidimos hacer dos vistas en la página web, una que muestre un posible epicentro en base a una latitud y longitud, y otra que nos muestre una nube de posibles epicentros en base a una magnitud y una profundidad, tuvimos que desarrollar dos modelos, cada uno que recibiera y diera lo antes indicado. 
+
+### 2.1.4.A Modelo de predicción de latitud y longitud
+
+El objetivo de este es determinar si a través de una fecha, magnitud y profundidad es posible encontrar un patrón o relación con un posible epicentro de un movimiento telúrico. Para eso vamos a indicar al modelo cuáles son nuestras variables dependiente e independientes, y vamos a dividir nuestro conjunto de datos en conjunto de entrenamiento y conjunto de prueba.
+
+```python
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import r2_score
+
+x = final_data[['Timestamp','Magnitud','Profundidad (km)']]
+y = final_data[['Latitud N(°)', 'Longitud W(°)']]
+
+
+# Sacar las variables dividiendolos datos
+x_train, x_test, y_train, y_test = train_test_split(x, y, train_size=0.80, test_size=0.20, random_state=20)
+max_depth = 100
+
+print(x_train.shape, x_test.shape, y_train.shape, y_test.shape)
+```
+Ahora vamos a crear el modelo de Random Forest Regression y ajustarlo a los datos de entrenamiento
+
+```python
+#Se crear una regresión usando el algoritmo de random forest regressor
+from sklearn.ensemble import RandomForestRegressor
+
+regr_rf = RandomForestRegressor(n_estimators=70, max_depth=max_depth,random_state=1, min_samples_split = 2, min_samples_leaf = 1)
+
+regr_rf.fit(x_train, y_train)
+y_ranfo = regr_rf.predict(x_test)
+```
+
+### 2.1.4.B Modelo de predicción de magnitud y profundidad
+
 
 
 ### 2.2. Desarrollo del back-end de la página web.
