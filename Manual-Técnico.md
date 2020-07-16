@@ -24,7 +24,9 @@ Es un procedimiento general que se puede utilizar para reducir la varianza de aq
 
 ### 1.2. Random Forest
 
-![Random Forest Structure](https://github.com/BigDreamsCoders/Tremor/blob/master/static/img/0_f_qQPFpdofWGLQqc.png)
+<p align="center">
+  <img src="https://github.com/BigDreamsCoders/Tremor/blob/master/static/img/0_f_qQPFpdofWGLQqc.png" alt="Random Forest Structure"/>
+</p>
 
 Random Forest es un algoritmo de Aprendizaje Supervisado, en inglés _Supervised Learning Algorithm_, el cual utiliza un método combinado de aprendizaje para clasificación o regresión; En nuestro caso por la naturaleza de nuestra tarea, lo estamos utilizando para regresión. 
 
@@ -150,8 +152,9 @@ m.drawmapboundary()
 m.drawcountries()
 plt.show()
 ```
-
-![Mapa de El Salvador con registros del MARN](https://github.com/BigDreamsCoders/Tremor/blob/master/static/PlotResult.png)
+<p align="center">
+  <img src="https://github.com/BigDreamsCoders/Tremor/blob/master/static/PlotResult.png" alt="Mapa de El Salvador con registros del MARN"/>
+</p>
 
 ### 2.1.4. Modelos de Random Forest Regression
 
