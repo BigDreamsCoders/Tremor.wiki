@@ -212,11 +212,84 @@ gridF = GridSearchCV(regr_rf, hyperF, cv = 3, verbose = 1,
 bestF = gridF.fit(x_train, y_train)
 ```
 
-Ahora que tenemos
+Ahora que tenemos el mejor estimador solo nos resta guardar el modelo en un archivo .sav
+
+```python
+import joblib
+
+filename = 'LatitudLonguitudF.sav'
+best_fit = gridF
+
+joblib.dump(best_fit, filename)  
+```
 
 ### 2.1.4.B Modelo de predicción de magnitud y profundidad
 
+Muy similar al primer modelo pero con un enfoque distinto. El objetivo de este modelo es determinar si a través de una fecha y coordenadas es posible encontrar un comportamiento de dependencia para la profundidad y magnitud de un posible epicentro de un movimiento telúrico.
 
+```python
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import r2_score
+
+x = final_data[['Timestamp','Latitud N(°)','Longitud W(°)']]
+y = final_data[['Magnitud', 'Profundidad (km)']]
+
+
+# Sacar las variables dividiendolos datos
+x_train, x_test, y_train, y_test = train_test_split(x, y, train_size=0.80, test_size=0.20, random_state=0)
+max_depth = 30
+
+print(x_train.shape, x_test.shape, y_train.shape, y_test.shape)
+```
+Ahora vamos a crear el modelo de Random Forest Regression y ajustarlo a los datos de entrenamiento
+
+```python
+#Se crear una regresión usando el algoritmo de random forest regressor
+from sklearn.ensemble import RandomForestRegressor
+
+regr_rf = RandomForestRegressor(random_state=8, max_depth=max_depth)
+regr_rf.fit(x_train, y_train
+```
+
+Como buena medida vamos a realizar una búsqueda exhaustiva sobre valores de parámetros específicos para determinar el mejor estimador.
+
+```python
+from sklearn.model_selection import GridSearchCV
+
+parameters = {'n_estimators':[10, 20, 50, 70, 120]}
+
+grid_obj = GridSearchCV(regr_rf, parameters)
+grid_fit = grid_obj.fit(x_train, y_train)
+best_fit = grid_fit.best_estimator_
+y_ranfo = best_fit.predict(x_test)
+
+#Prueba del nivel de certeza de nuestro modelo
+r2_score(y_test, y_ranfo, multioutput='variance_weighted')
+```
+
+Ahora que tenemos el mejor estimador solo nos resta guardar el modelo en un archivo .sav
+
+```python
+import joblib
+from sklearn.metrics import r2_score
+
+def best_model(M1, M2, M3):
+  score_1 = r2_score(y_test, y_ranfo, multioutput='variance_weighted')
+  score_2 = r2_score(y_test, y_multirf, multioutput='variance_weighted')
+  score_3 = r2_score(y_test, y_pred, multioutput='variance_weighted')
+  if (score_1 >= score_2) and (score_1 >= score_3): 
+      return M1
+  
+  elif (score_2 >= score_1) and (score_2 >= score_3): 
+      return M2
+  else: 
+      return M3
+
+filename = 'LatitudLonguitud.sav'
+best_fit = best_model(regr_rf, regr_multirf, k_neighbor)
+
+joblib.dump(best_fit, filename)  
+```
 
 ### 2.2. Desarrollo del back-end de la página web.
 
