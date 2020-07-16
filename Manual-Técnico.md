@@ -11,13 +11,15 @@ Estamos utilizando como base un algoritmo de Aprendizaje Supervisado llamado _**
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1.2. [Bootstrap Aggregation](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#112-bootstrap-aggregation)
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.1. [Random Forest](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#12-random-forest)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2. [Random Forest](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#12-random-forest)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.1. [Características y ventajas de Random Forest](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#121-caracter%C3%ADsticas-y-ventajas-de-random-forest)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.2.2. [Desventajas de Random Forest](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#122-desventajas-de-random-forest)
 
 2. [Implementación de Random Forest Regression en TremorSV](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#2-implementaci%C3%B3n-de-random-forest-regression-en-tremorsv)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.1. [Métodos Combinados de Aprendizaje](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico#11-m%C3%A9todos-combinados-de-aprendizaje)
 
 ***
 
@@ -231,7 +233,7 @@ Ahora que tenemos el mejor estimador solo nos resta guardar el modelo en un arch
 ```python
 import joblib
 
-filename = 'LatitudLonguitudF.sav'
+filename = 'LatitudLonguitud.sav'
 best_fit = gridF
 
 joblib.dump(best_fit, filename)  
@@ -299,7 +301,7 @@ def best_model(M1, M2, M3):
   else: 
       return M3
 
-filename = 'LatitudLonguitud.sav'
+filename = 'MagnitudProfundidad.sav'
 best_fit = best_model(regr_rf, regr_multirf, k_neighbor)
 
 joblib.dump(best_fit, filename)  
