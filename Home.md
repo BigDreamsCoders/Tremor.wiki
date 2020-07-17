@@ -3,3 +3,4 @@
 ## Contenidos
 
 1. [Manual Técnico](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-T%C3%A9cnico)
+2. [Manual de usuario](https://github.com/BigDreamsCoders/Tremor/wiki/Manual-de-usuario)
