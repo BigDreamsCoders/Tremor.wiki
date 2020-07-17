@@ -52,8 +52,8 @@ Al darle clic se despliega un menú para seleccionar la profundidad con opciones
 </p>
 Al dar clic se muestra en el mapa un punto donde posiblemente habrá un epicentro que concuerde con los datos de fecha, magnitud y profundidad proporcionados previamente. Se tendrá una animación de carga y luego se mostrará en el mapa el punto encontrado (modo punto) o los puntos encontrados (modo nube).
 <p align="center">
-  <img src="https://github.com/BigDreamsCoders/Tremor/blob/master/static/img/imagen-cargando.png" alt="imagen de pestaña de cargando"/>
-<img src="https://github.com/BigDreamsCoders/Tremor/blob/master/static/img/imagen-punto.png" alt="imagen de punto en el mapa" widht= "525px" height="415px"/>
+  <img src="https://github.com/BigDreamsCoders/Tremor/blob/master/static/img/imagen-cargando.png" alt="imagen de pestaña de cargando" widht= "490px" height= "395px"/>
+<img src="https://github.com/BigDreamsCoders/Tremor/blob/master/static/img/imagen-punto.png" alt="imagen de punto en el mapa" widht= "400px" height= "325px"/>
 </p>
 
 
