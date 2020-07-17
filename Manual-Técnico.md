@@ -323,4 +323,90 @@ joblib.dump(best_fit, filename)
 
 ### 2.2. Desarrollo del back-end de la página web.
 
+Habiendo generado el modelo, la ejecución en el back-end es bastante sencillo, y lo es aún más por utilizar python con su framework web Flask, debido a que las librerías para ejecutar el modelo son las mismas utilizadas en el notebook:
 
+Internamente se utiliza la librería ```sklearn```. Para la carga del archivo se utiliza:
+
+```python
+import joblib
+
+app.modelLatitudLongitud = joblib.load('static/LatitudLonguitud.sav')
+app.modelMagnitudProfundidad = joblib.load('static/MagnitudProfundidad.sav')
+
+```
+
+Se tienen 2 rutas en el servidor, cada una predice con un modelo diferente.
+
+```python
+@app.route('/magnitud')
+def magdepth():
+    args = request.args
+    timestamp = args.get("timestamp")
+    mag = int(args.get("magnitude"))
+    depth = int(args.get("depth"))
+#los puntos que se utilizan para realizar la predicción son obtenidos un archivo csv
+    with open('static/Sismos-el-salvador.csv') as csv_file:
+        data = csv.reader(csv_file, )
+        first_line = True
+        points = []
+        for row in data:
+            if not first_line:
+                points.append(
+                    [
+                        timestamp,
+                        float(row[2]),
+                        float(row[3])
+                    ]
+                )
+            else:
+                first_line = False
+    response = []
+    magdepth = app.modelMagnitudProfundidad.predict(
+        points
+    )
+    for i, magdepth in enumerate(magdepth):
+        if math.floor(magdepth[0]) == mag and (
+                math.floor(magdepth[1]) <= depth + 5 and math.floor(magdepth[1] >= depth - 5)):
+            response.append({
+                "lat": points[i][1],
+                "lng": points[i][2],
+                "mag": magdepth[0],
+                "depth": magdepth[1]
+            })
+    return jsonify(response)
+
+@app.route('/latitud')
+def latlng():
+    args = request.args
+    d = app.modelLatitudLongitud.predict(
+        [[args.get("timestamp"), args.get("magnitude"), args.get("depth")]]
+    )
+    return jsonify([d[0][0], d[0][1]])
+
+```
+En el front end el proceso de los datos obtenidos se realiza con javascript. Estos datos son pasados a una instancia de [leaflet](https://leafletjs.com/) donde se coloca un marcador en el mapa por punto recibido. Se determina que endpoint llamar según el valor de un checkbox en la página:
+
+```javascript
+const fetchPointData = async (timestamp, magnitude, depth) => {
+    const query = `timestamp=${timestamp}&magnitude=${magnitude}&depth=${depth}`
+    const response = await fetch(`${checked ? "latitud" : "magnitud"}?${query}`)
+    return await response.json()
+}
+...
+
+if (checked) {
+            const [lat, lng] = await fetchPointData(date, magnitude, depth)
+            const marker = L.marker([Number(lat), Number(lng)]).addTo(mymap)
+            markers.push(marker)
+            loader.style.visibility = "hidden"
+        } else {
+            const array = await fetchPointData(date, magnitude, depth)
+            array.forEach(({depth, lat, lng, mag}) => {
+                const marker = L.marker([Number(lat), Number(lng)]).addTo(mymap)
+                const strDepth = `${depth}`.slice(0, 5)
+                const strMag = `${mag}`.slice(0, 3)
+                marker.bindPopup(`<b>Magnitud: </b>${strMag}<br><b>Profundidad: </b>${strDepth} km`)
+                markers.push(marker)
+            })
+        }
+```
